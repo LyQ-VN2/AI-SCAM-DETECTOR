@@ -1,457 +1,693 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Scam Detector</title>
 
-    <title>AI Scam Detector</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#174b91">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 
-    <!-- Cài đặt ứng dụng -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#174b91">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+*{box-sizing:border-box}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#eaf3ff,#f7faff);
+    color:#18345d;
+    min-height:100vh;
+}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #eaf3ff, #f7faff);
-            color: #18345d;
-            min-height: 100vh;
-        }
+header{
+    background:linear-gradient(135deg,#174b91,#3478cf);
+    color:white;
+    text-align:center;
+    padding:45px 15px;
+}
 
-        header {
-            background: linear-gradient(135deg, #174b91, #3478cf);
-            color: white;
-            text-align: center;
-            padding: 45px 15px;
-        }
+.logo{font-size:48px}
 
-        .logo {
-            font-size: 48px;
-        }
+header h1{font-size:32px;margin:12px 0}
 
-        header h1 {
-            font-size: 32px;
-            margin: 12px 0;
-        }
+header p{font-size:15px;margin:0}
 
-        header p {
-            font-size: 15px;
-            margin: 0;
-        }
+.container{
+    max-width:780px;
+    margin:35px auto;
+    padding:25px;
+}
 
-        .container {
-            max-width: 780px;
-            margin: 35px auto;
-            padding: 25px;
-        }
+.card{
+    background:white;
+    padding:28px;
+    border-radius:20px;
+    box-shadow:0 8px 30px #18345d18;
+    margin-bottom:22px;
+}
 
-        .card {
-            background: white;
-            padding: 28px;
-            border-radius: 20px;
-            box-shadow: 0 8px 30px #18345d18;
-        }
+h2{text-align:center;margin-top:0}
 
-        h2 {
-            text-align: center;
-            margin-top: 0;
-        }
+.description{
+    line-height:1.6;
+    color:#60748e;
+}
 
-        .description {
-            line-height: 1.6;
-            color: #60748e;
-        }
+textarea{
+    width:100%;
+    min-height:170px;
+    padding:16px;
+    border:2px solid #d5e3f5;
+    border-radius:13px;
+    font-size:16px;
+    resize:vertical;
+    outline:none;
+    font-family:Arial,sans-serif;
+}
 
-        textarea {
-            width: 100%;
-            min-height: 170px;
-            padding: 16px;
-            border: 2px solid #d5e3f5;
-            border-radius: 13px;
-            font-size: 16px;
-            resize: vertical;
-            outline: none;
-            font-family: Arial, sans-serif;
-        }
+textarea:focus{
+    border-color:#3478cf;
+    box-shadow:0 0 0 3px #3478cf18;
+}
 
-        textarea:focus {
-            border-color: #3478cf;
-            box-shadow: 0 0 0 3px #3478cf18;
-        }
+.buttons{
+    display:flex;
+    gap:12px;
+    margin-top:15px;
+    flex-wrap:wrap;
+}
 
-        .buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 15px;
-        }
+button{
+    border:none;
+    border-radius:12px;
+    padding:15px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
 
-        button {
-            border: none;
-            border-radius: 12px;
-            padding: 15px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+.analyze-btn{
+    flex:2;
+    background:#2868b9;
+    color:white;
+}
 
-        .analyze-btn {
-            flex: 2;
-            background: #2868b9;
-            color: white;
-        }
+.clear-btn{
+    flex:1;
+    background:#eaf1fa;
+    color:#24538c;
+}
 
-        .clear-btn {
-            flex: 1;
-            background: #eaf1fa;
-            color: #24538c;
-        }
+button:hover{
+    filter:brightness(.94);
+    transform:translateY(-1px);
+}
 
-        button:hover {
-            filter: brightness(0.94);
-            transform: translateY(-1px);
-        }
+#result{
+    display:none;
+    margin-top:25px;
+    padding:22px;
+    border-radius:14px;
+    line-height:1.6;
+}
 
-        #result {
-            display: none;
-            margin-top: 25px;
-            padding: 22px;
-            border-radius: 14px;
-            line-height: 1.6;
-        }
+#result h3{margin-top:0}
 
-        #result h3 {
-            margin-top: 0;
-        }
+.safe{background:#e3f8eb;border:1px solid #55b77a}
+.warning{background:#fff3d8;border:1px solid #e3b84d}
+.danger{background:#ffe7e7;border:1px solid #e16b6b}
 
-        .safe {
-            background: #e3f8eb;
-            border: 1px solid #55b77a;
-        }
+.score{
+    font-size:17px;
+    font-weight:bold;
+    margin:12px 0;
+}
 
-        .warning {
-            background: #fff3d8;
-            border: 1px solid #e3b84d;
-        }
+.tips{
+    margin-top:25px;
+    padding:20px;
+    border-radius:14px;
+    background:#edf5ff;
+}
 
-        .danger {
-            background: #ffe7e7;
-            border: 1px solid #e16b6b;
-        }
+.tips h3{margin-top:0}
 
-        .score {
-            font-size: 17px;
-            font-weight: bold;
-            margin: 12px 0;
-        }
+.tips li{
+    margin-bottom:9px;
+    line-height:1.5;
+}
 
-        .tips {
-            margin-top: 25px;
-            padding: 20px;
-            border-radius: 14px;
-            background: #edf5ff;
-        }
+footer{
+    text-align:center;
+    padding:25px 15px;
+    color:#62758d;
+    font-size:13px;
+}
 
-        .tips h3 {
-            margin-top: 0;
-        }
+/* PHẦN PHÂN TÍCH HÌNH ẢNH */
 
-        .tips li {
-            margin-bottom: 9px;
-            line-height: 1.5;
-        }
+.image-box{
+    border:2px dashed #9bbde5;
+    border-radius:15px;
+    background:#f5f9ff;
+    padding:22px;
+    text-align:center;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px 15px;
-            color: #62758d;
-            font-size: 13px;
-        }
+.image-box p{
+    color:#60748e;
+    line-height:1.6;
+}
 
-        @media (max-width: 600px) {
-            header {
-                padding: 35px 12px;
-            }
+#imageInput{
+    display:block;
+    margin:15px auto;
+    max-width:100%;
+}
 
-            header h1 {
-                font-size: 25px;
-            }
+#imagePreview{
+    display:none;
+    max-width:100%;
+    max-height:350px;
+    margin:20px auto 0;
+    border-radius:12px;
+}
 
-            .container {
-                margin: 15px auto;
-                padding: 12px;
-            }
+#ocrStatus{
+    margin-top:15px;
+    padding:14px;
+    border-radius:12px;
+    background:#edf5ff;
+    color:#24538c;
+    line-height:1.6;
+    white-space:pre-wrap;
+}
 
-            .card {
-                padding: 20px;
-            }
+.image-buttons button{
+    flex:1;
+}
 
-            .buttons {
-                flex-direction: column;
-            }
+#ocrResult{
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    border-radius:14px;
+    line-height:1.6;
+}
 
-            button {
-                width: 100%;
-            }
-        }
-    </style>
+@media(max-width:600px){
+    header{padding:35px 12px}
+    header h1{font-size:25px}
+    .container{margin:15px auto;padding:12px}
+    .card{padding:20px}
+    .buttons{flex-direction:column}
+    button{width:100%}
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">🛡️</div>
-        <h1>AI SCAM DETECTOR</h1>
-        <p>Hệ thống nhận diện và cảnh báo tin nhắn có dấu hiệu lừa đảo</p>
-    </header>
+<header>
+    <div class="logo">🛡️</div>
+    <h1>AI SCAM DETECTOR</h1>
+    <p>Hệ thống nhận diện và cảnh báo tin nhắn có dấu hiệu lừa đảo</p>
+</header>
 
-    <main class="container">
+<main class="container">
 
-        <section class="card">
+<!-- PHÂN TÍCH TIN NHẮN -->
+<section class="card">
 
-            <h2>🔍 KIỂM TRA TIN NHẮN</h2>
+    <h2>🔍 KIỂM TRA TIN NHẮN</h2>
 
-            <p class="description">
-                Nhập hoặc dán nội dung tin nhắn mà bạn nghi ngờ.
-                Hệ thống sẽ kiểm tra các dấu hiệu đáng ngờ và đưa ra cảnh báo.
-            </p>
+    <p class="description">
+        Nhập hoặc dán nội dung tin nhắn mà bạn nghi ngờ.
+        Hệ thống sẽ kiểm tra các dấu hiệu đáng ngờ và đưa ra cảnh báo.
+    </p>
 
-            <textarea
-                id="message"
-                placeholder="Ví dụ: Tài khoản của bạn có nguy cơ bị khóa. Vui lòng xác minh ngay..."
-            ></textarea>
+    <textarea id="message"
+    placeholder="Ví dụ: Tài khoản của bạn có nguy cơ bị khóa. Vui lòng xác minh ngay..."></textarea>
 
-            <div class="buttons">
-                <button class="analyze-btn" onclick="analyzeMessage()">
-                    🔎 PHÂN TÍCH TIN NHẮN
-                </button>
+    <div class="buttons">
+        <button class="analyze-btn" onclick="analyzeMessage()">
+            🔎 PHÂN TÍCH TIN NHẮN
+        </button>
 
-                <button class="clear-btn" onclick="clearMessage()">
-                    ↻ XÓA
-                </button>
-            </div>
+        <button class="clear-btn" onclick="clearMessage()">
+            ↻ XÓA
+        </button>
+    </div>
 
-            <div id="result" aria-live="polite"></div>
+    <div id="result" aria-live="polite"></div>
 
-        </section>
+</section>
 
-        <section class="tips">
-            <h3>🔐 MẸO PHÒNG TRÁNH LỪA ĐẢO</h3>
-            <ul>
-                <li>Không cung cấp mã OTP hoặc mật khẩu cho người khác.</li>
-                <li>Không nhấn vào đường link không rõ nguồn gốc.</li>
-                <li>Không chuyển tiền khi chưa xác minh người nhận.</li>
-                <li>Kiểm tra thông tin qua website hoặc số điện thoại chính thức.</li>
-                <li>Không tin ngay những lời mời trúng thưởng bất thường.</li>
-            </ul>
-        </section>
+<!-- PHÂN TÍCH HÌNH ẢNH ĐƯỢC THÊM -->
+<section class="card">
 
-    </main>
+    <h2>🖼️ PHÂN TÍCH HÌNH ẢNH</h2>
 
-    <footer>
-        <p>🛡️ AI SCAM DETECTOR | DỰ ÁN KHOA HỌC KỸ THUẬT</p>
-        <p>Cùng công nghệ, chủ động phòng tránh lừa đảo!</p>
-        <p>© 2026 AI Scam Detector</p>
-    </footer>
+    <p class="description">
+        Tải lên hoặc dán ảnh chụp tin nhắn, thông báo hay nội dung đáng nghi.
+        Hệ thống sẽ nhận diện chữ trong ảnh để kiểm tra dấu hiệu lừa đảo. 
+        Ảnh nên rõ nét và rõ chữ , có thể gặp sai sót trong quá trình phân tích ảnh
+    </p>
 
-    <script>
-        function analyzeMessage() {
+    <div class="image-box">
 
-            const message = document
-                .getElementById("message")
-                .value.trim()
-                .toLowerCase();
+        <p><b>📷 Chọn ảnh để kiểm tra</b></p>
+        <p>Hoặc sao chép ảnh rồi nhấn Ctrl + V trên trang web.</p>
 
-            const result = document.getElementById("result");
+        <input type="file" id="imageInput" accept="image/*">
 
-            if (message === "") {
-                alert("Vui lòng nhập nội dung tin nhắn!");
-                return;
+        <img id="imagePreview" alt="Ảnh đã chọn">
+
+        <div class="buttons image-buttons">
+            <button class="analyze-btn" onclick="readImageText()">
+                📖 ĐỌC CHỮ TRONG ẢNH
+            </button>
+
+            <button class="clear-btn" onclick="clearImage()">
+                ↻ XÓA ẢNH
+            </button>
+        </div>
+
+    </div>
+
+    <div id="ocrStatus">
+        Chưa có ảnh được chọn.
+    </div>
+
+    <h3>📄 VĂN BẢN NHẬN DIỆN ĐƯỢC</h3>
+
+    <textarea id="ocrText"
+    placeholder="Chữ nhận diện từ ảnh sẽ xuất hiện ở đây..."
+    style="min-height:140px"></textarea>
+
+    <div class="buttons">
+        <button class="clear-btn" onclick="copyOCRText()">
+            📋 SAO CHÉP VĂN BẢN
+        </button>
+
+        <button class="analyze-btn" onclick="analyzeImageText()">
+            🔎 PHÂN TÍCH VĂN BẢN ẢNH
+        </button>
+    </div>
+
+    <div id="ocrResult"></div>
+
+</section>
+
+<!-- MẸO PHÒNG TRÁNH -->
+<section class="tips">
+    <h3>🔐 MẸO PHÒNG TRÁNH LỪA ĐẢO</h3>
+    <ul>
+        <li>Không cung cấp mã OTP hoặc mật khẩu cho người khác.</li>
+        <li>Không nhấn vào đường link không rõ nguồn gốc.</li>
+        <li>Không chuyển tiền khi chưa xác minh người nhận.</li>
+        <li>Kiểm tra thông tin qua website hoặc số điện thoại chính thức.</li>
+        <li>Không tin ngay những lời mời trúng thưởng bất thường.</li>
+    </ul>
+</section>
+
+</main>
+
+<footer>
+    <p>🛡️ AI SCAM DETECTOR | DỰ ÁN KHOA HỌC KỸ THUẬT</p>
+    <p>Cùng công nghệ, chủ động phòng tránh lừa đảo!</p>
+    <p>© 2026 AI Scam Detector</p>
+</footer>
+
+<!-- THƯ VIỆN ĐỌC CHỮ OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<script>
+
+/* =========================
+   PHÂN TÍCH TIN NHẮN
+========================= */
+
+function analyzeMessage(){
+    const message=document.getElementById("message").value.trim().toLowerCase();
+    const result=document.getElementById("result");
+
+    if(message===""){
+        alert("Vui lòng nhập nội dung tin nhắn!");
+        return;
+    }
+
+    let score=0;
+    let reasons=[];
+
+    const patterns=[
+        {
+            words:["chuyển tiền","nộp phí","đóng phí","vay","gửi tiền", "cần tiền",
+            "chuyển khoản","ck","học phí","viện phí","phạt tiền"
+            ,"chuyển trước","gửi trước","mượn tiền","đóng phạt" ,"nạp card" ,
+            "nạp thẻ" ," chuyển toàn bộ tiền" ,"nạp" ,"mượn", "nợ xấu"],
+            points:2,
+            reason:"Có yêu cầu chuyển tiền hoặc đóng phí."
+        },
+        {
+            words:["trúng thưởng","nhận thưởng","quà tặng","giá rẻ" , "săn ngay",
+            "trúng điện thoại", "trúng Iphone" , "trúng Samsung" , "không hoàn tiền",
+            "nhận quà","nhận ưu đãi","khách hàng thứ","trúng số" ,"nhận được quà" ,
+            "quà miễn phí","trúng giải", "quà tặng đặc biệt" , "khách hàng may mắn" 
+            ,"quà tặng đặc biệt","trúng tiền" , "trúng xe" ,"chương trình tri ân",
+            "quà tặng bất ngờ" ],
+            points:2,
+            reason:"Thông báo nhận thưởng hoặc ưu đãi cần xác minh."
+        },
+        {
+            words:["mật khẩu","mã otp","mã xác thực","mã pin", "mk" ,"cmnd" , "cccd",
+            "thẻ ngân hàng", "mã cvv", "số thẻ", "thẻ", "mã bảo mật", "căn cước",
+            "thông tin cá nhân"  ],
+            points:3,
+            reason:"Có nội dung liên quan đến thông tin bảo mật."
+        },
+        {
+            words:["tài khoản bị khóa","tài khoản bị đóng","nguy cơ bị khóa", "tài khoản"
+            ," ngân hàng", "đăng nhập tài khoản" , "mở khóa" ,"bị khóa","kích hoạt",
+            "không hợp lệ" ],
+            points:2,
+            reason:"Lừa đảo chiếm đoạt tài khoản"
+        },
+        {
+            words:["xác minh ngay","khẩn cấp","ngay lập tức","ngay bây giờ" , 
+            "chuyển ngay" , "làm ngay", "gấp", "nhanh chóng" 
+            ],
+            points:2,
+            reason:"Sử dụng ngôn ngữ thúc giục, tạo áp lực."
+        },
+        {
+            words:["nhấn vào link","bấm vào đường link",
+            "truy cập đường dẫn","truy cập đường link","đường link", "link"],
+            points:3,
+            reason:"Yêu cầu truy cập đường dẫn."
+        },
+        {
+            words:["công an","viện kiểm sát","vi phạm giao thông", "vụ án", "điều tra",
+            "hình sự", "vi phạm pháp luật", "đường dây",
+             ],
+            points:1,
+            reason:"Nhắc đến cơ quan chức năng; cần xác minh nguồn gửi."
+        },
+        {
+            words:["Việc nhẹ lương cao", "thu nhập khủng" ,"không cần kinh nghiệm" , 
+            "làm tại nhà","đặt cọc", "hoa hồng" ,"đầu tư","lợi nhuận", "tiền ảo" ,"giao dịch",
+            "chứng khoán", "sinh lời", "vốn ít" , "lãi suất cao","vàng", "giao dịch nhanh",
+            "cam kết không rủi ro" , "ko cần kinh nghiệm" ,"không cần bằng cấp" , "mua bảo hiểm"
+            ,"bảo hiểm nhân thọ","công việc đơn giản", "nhận việc ngay" ,"lương hấp dẫn", 
+            "lương mỗi ngày"],
+            points:3,
+            reason:"Lừa đảo lợi dụng lòng tham hoặc nhu cầu kinh tế"
+        },
+        {
+            words:["lớp 9a3 lý thường kiệt hội an"],
+            points:1,
+            reason:" DÒNG CHỮ NÀY ĐỂ XÁC MINH ĐÂY LÀ SẢN PHẨM TỰ LÀM, KHÔNG MUA BÁN CODE HAY LẤY WEB CỦA NGƯỜI KHÁC "
+        },
+    ];
+
+    patterns.forEach(pattern=>{
+        if(pattern.words.some(word=>message.includes(word))){
+            score+=pattern.points;
+            reasons.push(pattern.reason);
+        }
+    });
+
+    if(/https?:\/\/|www\./i.test(message)){
+        score+=2;
+        reasons.push("Tin nhắn có chứa đường dẫn cần kiểm tra.");
+    }
+
+    displayAnalysisResult(result,score,reasons);
+}
+
+function displayAnalysisResult(result,score,reasons){
+    let title="",advice="",className="";
+
+    if(score>=5){
+        title="⚠️ CẢNH BÁO: NHIỀU DẤU HIỆU ĐÁNG NGỜ";
+        advice="Không nhấn vào đường link, không chuyển tiền và không cung cấp mã OTP. Hãy xác minh qua kênh chính thức.";
+        className="danger";
+    }else if(score>=2){
+        title="⚡ CẦN THẬN TRỌNG";
+        advice="Hãy kiểm tra kỹ người gửi và nội dung trước khi thực hiện yêu cầu.";
+        className="warning";
+    }else{
+        title="✅ CHƯA PHÁT HIỆN DẤU HIỆU RÕ RÀNG";
+        advice="Chưa tìm thấy dấu hiệu đáng ngờ theo tiêu chí hiện có. Điều này không đảm bảo tin nhắn an toàn.";
+        className="safe";
+    }
+
+    result.className=className;
+    result.replaceChildren();
+
+    const heading=document.createElement("h3");
+    heading.textContent=title;
+    result.appendChild(heading);
+
+    const scoreText=document.createElement("p");
+    scoreText.className="score";
+    scoreText.textContent="Điểm cảnh báo: "+score;
+    result.appendChild(scoreText);
+
+    const label=document.createElement("p");
+    label.textContent="KẾT QUẢ PHÂN TÍCH:";
+    result.appendChild(label);
+
+    if(reasons.length>0){
+        const list=document.createElement("ul");
+
+        reasons.forEach(reason=>{
+            const item=document.createElement("li");
+            item.textContent=reason;
+            list.appendChild(item);
+        });
+
+        result.appendChild(list);
+    }else{
+        const empty=document.createElement("p");
+        empty.textContent="Chưa phát hiện dấu hiệu đáng ngờ theo các tiêu chí hiện có.";
+        result.appendChild(empty);
+    }
+
+    const recommendation=document.createElement("p");
+    recommendation.textContent="💡 Khuyến nghị: "+advice;
+    result.appendChild(recommendation);
+
+    const note=document.createElement("small");
+    note.textContent="Lưu ý: Công cụ sử dụng quy tắc từ khóa, chưa phải mô hình AI học máy. Kết quả chỉ mang tính tham khảo.";
+    result.appendChild(note);
+
+    result.style.display="block";
+}
+
+function clearMessage(){
+    document.getElementById("message").value="";
+    const result=document.getElementById("result");
+    result.replaceChildren();
+    result.style.display="none";
+    result.className="";
+}
+
+/* =========================
+   CHỌN VÀ DÁN ẢNH
+========================= */
+
+let selectedImage=null;
+
+document.getElementById("imageInput").addEventListener("change",function(event){
+    const file=event.target.files[0];
+    if(file) loadImage(file);
+});
+
+function loadImage(file){
+    if(!file.type.startsWith("image/")){
+        alert("Vui lòng chọn tệp hình ảnh!");
+        return;
+    }
+
+    selectedImage=file;
+
+    const preview=document.getElementById("imagePreview");
+    preview.src=URL.createObjectURL(file);
+    preview.style.display="block";
+
+    document.getElementById("ocrStatus").textContent=
+        "✅ Đã chọn ảnh. Nhấn 'Đọc chữ trong ảnh' để bắt đầu.";
+}
+
+document.addEventListener("paste",function(event){
+    const items=event.clipboardData.items;
+
+    for(const item of items){
+        if(item.type.startsWith("image/")){
+            const file=item.getAsFile();
+            if(file){
+                loadImage(file);
+                document.getElementById("ocrStatus").textContent=
+                    "✅ Đã nhận ảnh từ clipboard!";
             }
+            break;
+        }
+    }
+});
 
-            let score = 0;
-            let reasons = [];
+/* =========================
+   OCR ĐỌC CHỮ TRONG ẢNH
+========================= */
 
-            const patterns = [
-                {
-                    words: [
-                        "chuyển tiền", "nộp phí", "đóng phí",
-                        "vay", "chuyển khoản", "ck",
-                        "học phí", "viện phí", "phạt tiền",
-                        "chuyển trước", "gửi trước", "mượn tiền",
-                        "đóng phạt"
-                    ],
-                    points: 2,
-                    reason: "Có yêu cầu chuyển tiền hoặc đóng phí."
-                },
-                {
-                    words: [
-                        "trúng thưởng", "nhận thưởng",
-                        "quà tặng", "nhận quà",
-                        "nhận ưu đãi", "khách hàng thứ",
-                        "trúng số"
-                    ],
-                    points: 2,
-                    reason: "Thông báo nhận thưởng hoặc ưu đãi cần xác minh."
-                },
-                {
-                    words: [
-                        "mật khẩu", "mã otp",
-                        "mã xác thực", "mã pin"
-                    ],
-                    points: 3,
-                    reason: "Có nội dung liên quan đến thông tin bảo mật."
-                },
-                {
-                    words: [
-                        "tài khoản bị khóa",
-                        "tài khoản bị đóng",
-                        "nguy cơ bị khóa"
-                    ],
-                    points: 2,
-                    reason: "Thông báo tài khoản gặp sự cố."
-                },
-                {
-                    words: [
-                        "xác minh ngay", "khẩn cấp",
-                        "ngay lập tức", "ngay bây giờ"
-                    ],
-                    points: 2,
-                    reason: "Sử dụng ngôn ngữ thúc giục, tạo áp lực."
-                },
-                {
-                    words: [
-                        "nhấn vào link",
-                        "bấm vào đường link",
-                        "truy cập đường dẫn",
-                        "truy cập đường link",
-                        "đường link"
-                    ],
-                    points: 3,
-                    reason: "Yêu cầu truy cập đường dẫn."
-                },
-                {
-                    words: [
-                        "công an", "viện kiểm sát",
-                        "vi phạm giao thông"
-                    ],
-                    points: 1,
-                    reason: "Nhắc đến cơ quan chức năng; cần xác minh nguồn gửi."
+async function readImageText(){
+    if(!selectedImage){
+        alert("Hãy chọn hoặc dán ảnh trước!");
+        return;
+    }
+
+    const status=document.getElementById("ocrStatus");
+    const output=document.getElementById("ocrText");
+
+    output.value="";
+    status.textContent="⏳ Đang khởi động bộ đọc ảnh...";
+
+    if(typeof Tesseract==="undefined"){
+        status.textContent="❌ Không tải được thư viện OCR. Hãy kiểm tra Internet và tải lại website.";
+        return;
+    }
+
+    let worker;
+
+    try{
+        worker=await Tesseract.createWorker("vie+eng",1,{
+            logger:function(info){
+                if(info.status==="loading tesseract core"){
+                    status.textContent="⏳ Đang tải bộ xử lý đọc ảnh...";
                 }
-            ];
 
-            patterns.forEach(pattern => {
-                if (
-                    pattern.words.some(word =>
-                        message.includes(word)
-                    )
-                ) {
-                    score += pattern.points;
-                    reasons.push(pattern.reason);
+                if(info.status==="loading language traineddata"){
+                    status.textContent="⏳ Đang tải dữ liệu ngôn ngữ...";
                 }
-            });
 
-            // Kiểm tra đường dẫn
-            if (/https?:\/\/|www\./i.test(message)) {
-                score += 2;
-                reasons.push("Tin nhắn có chứa đường dẫn cần kiểm tra.");
+                if(info.status==="recognizing text"){
+                    const percent=Math.round((info.progress||0)*100);
+                    status.textContent="🔎 Đang đọc chữ trong ảnh: "+percent+"%";
+                }
             }
+        });
 
-            let title = "";
-            let advice = "";
-            let className = "";
+        const result=await worker.recognize(selectedImage);
+        output.value=result.data.text.trim();
 
-            if (score >= 5) {
-                title = "⚠️ CẢNH BÁO: NHIỀU DẤU HIỆU ĐÁNG NGỜ";
-                advice = "Không nhấn vào đường link, không chuyển tiền và không cung cấp mã OTP. Hãy xác minh qua kênh chính thức.";
-                className = "danger";
-
-            } else if (score >= 2) {
-                title = "⚡ CẦN THẬN TRỌNG";
-                advice = "Hãy kiểm tra kỹ người gửi và nội dung trước khi thực hiện yêu cầu.";
-                className = "warning";
-
-            } else {
-                title = "✅ CHƯA PHÁT HIỆN DẤU HIỆU RÕ RÀNG";
-                advice = "Chưa tìm thấy dấu hiệu đáng ngờ theo các tiêu chí hiện có. Điều này không đảm bảo tin nhắn an toàn.";
-                className = "safe";
-            }
-
-            // Hiển thị kết quả
-            result.className = className;
-            result.replaceChildren();
-
-            const heading = document.createElement("h3");
-            heading.textContent = title;
-            result.appendChild(heading);
-
-            const scoreText = document.createElement("p");
-            scoreText.className = "score";
-            scoreText.textContent = "Điểm cảnh báo: " + score;
-            result.appendChild(scoreText);
-
-            const label = document.createElement("p");
-            label.textContent = "KẾT QUẢ PHÂN TÍCH:";
-            result.appendChild(label);
-
-            if (reasons.length > 0) {
-
-                const list = document.createElement("ul");
-
-                reasons.forEach(reason => {
-                    const item = document.createElement("li");
-                    item.textContent = reason;
-                    list.appendChild(item);
-                });
-
-                result.appendChild(list);
-
-            } else {
-
-                const empty = document.createElement("p");
-                empty.textContent = "Chưa phát hiện dấu hiệu đáng ngờ theo các tiêu chí hiện có.";
-                result.appendChild(empty);
-            }
-
-            const recommendation = document.createElement("p");
-            recommendation.textContent = "💡 Khuyến nghị: " + advice;
-            result.appendChild(recommendation);
-
-            const note = document.createElement("small");
-            note.textContent =
-                "Lưu ý: Công cụ sử dụng quy tắc từ khóa, chưa phải mô hình AI học máy. Kết quả chỉ mang tính tham khảo và không thể xác định chắc chắn một tin nhắn có lừa đảo hay không.";
-            result.appendChild(note);
-
-            result.style.display = "block";
+        if(output.value){
+            status.textContent="✅ Đã đọc ảnh xong! Có thể sao chép hoặc phân tích nội dung bên dưới.";
+        }else{
+            status.textContent="⚠️ Không nhận diện được chữ. Hãy thử ảnh rõ nét hơn.";
         }
 
-        // Xóa nội dung
-        function clearMessage() {
-            document.getElementById("message").value = "";
-
-            const result = document.getElementById("result");
-            result.replaceChildren();
-            result.style.display = "none";
-            result.className = "";
+    }catch(error){
+        console.error(error);
+        status.textContent="❌ OCR gặp lỗi khi tải hoặc đọc ảnh. Có thể mạng không tải được dữ liệu nhận diện.";
+    }finally{
+        if(worker){
+            try{await worker.terminate();}catch(e){}
         }
+    }
+}
 
-        // Đăng ký Service Worker để hỗ trợ cài đặt ứng dụng
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js")
-                    .then(() => console.log("App đã sẵn sàng!"))
-                    .catch(error => console.log("Lỗi Service Worker:", error));
-            });
-        }
-    </script>
+/* =========================
+   PHÂN TÍCH VĂN BẢN TỪ ẢNH
+========================= */
+
+function analyzeImageText(){
+    const text=document.getElementById("ocrText").value.trim();
+
+    if(!text){
+        alert("Chưa có văn bản nhận diện được!");
+        return;
+    }
+
+    const mainMessage=document.getElementById("message");
+    mainMessage.value=text;
+
+    analyzeMessage();
+
+    const mainResult=document.getElementById("result");
+    const imageResult=document.getElementById("ocrResult");
+
+    imageResult.style.display="block";
+    imageResult.className=mainResult.className;
+    imageResult.innerHTML="<h3>📊 KẾT QUẢ PHÂN TÍCH ẢNH</h3>";
+
+    const clone=mainResult.cloneNode(true);
+    clone.style.display="block";
+    clone.removeAttribute("id");
+
+    imageResult.appendChild(clone);
+    imageResult.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* =========================
+   SAO CHÉP CHỮ OCR
+========================= */
+
+async function copyOCRText(){
+    const text=document.getElementById("ocrText").value.trim();
+
+    if(!text){
+        alert("Chưa có văn bản để sao chép!");
+        return;
+    }
+
+    try{
+        await navigator.clipboard.writeText(text);
+        alert("✅ Đã sao chép văn bản!");
+    }catch(error){
+        const area=document.getElementById("ocrText");
+        area.select();
+        document.execCommand("copy");
+        alert("Đã sao chép văn bản!");
+    }
+}
+
+/* =========================
+   XÓA ẢNH
+========================= */
+
+function clearImage(){
+    selectedImage=null;
+    document.getElementById("imageInput").value="";
+
+    const preview=document.getElementById("imagePreview");
+    preview.src="";
+    preview.style.display="none";
+
+    document.getElementById("ocrText").value="";
+    document.getElementById("ocrStatus").textContent="Chưa có ảnh được chọn.";
+
+    const imageResult=document.getElementById("ocrResult");
+    imageResult.replaceChildren();
+    imageResult.style.display="none";
+    imageResult.className="";
+}
+
+/* =========================
+   SERVICE WORKER
+========================= */
+
+if("serviceWorker" in navigator){
+    window.addEventListener("load",()=>{
+        navigator.serviceWorker.register("./sw.js")
+        .then(()=>console.log("App đã sẵn sàng!"))
+        .catch(error=>console.log("Lỗi Service Worker:",error));
+    });
+}
+
+</script>
 
 </body>
 </html>
